@@ -11,13 +11,14 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Arial', sans-serif;
+            font-family: Arial, sans-serif;
         }
         
         body {
             background-color: #f0f2f5;
             padding: 20px;
             color: #333;
+            line-height: 1.4;
         }
         
         .container {
@@ -25,15 +26,15 @@
             margin: 0 auto;
             background: white;
             padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
         }
         
         h1 {
             color: #169e3b;
             text-align: center;
             margin-bottom: 20px;
-            font-size: 24px;
+            font-size: 22px;
         }
         
         .form-container {
@@ -60,12 +61,19 @@
             font-weight: bold;
         }
         
-        input {
+        input, select {
             width: 100%;
             padding: 8px;
             border: 1px solid #ddd;
             border-radius: 4px;
             font-size: 14px;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
         }
         
         button {
@@ -76,7 +84,6 @@
             border-radius: 4px;
             cursor: pointer;
             font-size: 14px;
-            margin-right: 10px;
             transition: background-color 0.3s;
         }
         
@@ -84,21 +91,14 @@
             background-color: #128732;
         }
         
-        .buttons {
-            display: flex;
-            justify-content: center;
-            margin: 15px 0;
-            gap: 10px;
-        }
-        
         .receipt {
             max-width: 400px;
             margin: 0 auto;
             padding: 20px;
-            border: 1px solid #ccc;
-            font-family: 'Arial', sans-serif;
+            font-family: Arial, sans-serif;
             background: white;
-            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            line-height: 1.5;
+            font-size: 14px;
         }
         
         .receipt-header {
@@ -106,26 +106,24 @@
             margin-bottom: 15px;
         }
         
-        .receipt-header h2 {
-            color: #169e3b;
-            margin-bottom: 5px;
-            font-size: 18px;
+        .divider {
+            height: 1px;
+            background-color: #ddd;
+            margin: 15px 0;
+            border: none;
         }
         
         .receipt-details div {
             margin-bottom: 8px;
-            font-size: 14px;
-        }
-        
-        .divider {
-            height: 1px;
-            background-color: #ddd;
-            margin: 12px 0;
         }
         
         .amount {
             font-weight: bold;
-            font-size: 16px;
+        }
+        
+        .footer {
+            margin-top: 15px;
+            font-size: 13px;
         }
     </style>
 </head>
@@ -137,44 +135,57 @@
             <div>
                 <div class="form-group">
                     <label for="date">Дата операции</label>
-                    <input type="datetime-local" id="date" value="2023-02-15T18:42">
+                    <input type="datetime-local" id="date" value="2025-03-01T17:15">
+                </div>
+                
+                <div class="form-group">
+                    <label for="operationType">Тип операции</label>
+                    <select id="operationType">
+                        <option value="Перевод клиенту СберБанка">Перевод клиенту СберБанка</option>
+                        <option value="Перевод по СБП">Перевод по СБП</option>
+                    </select>
                 </div>
                 
                 <div class="form-group">
                     <label for="recipientName">ФИО получателя</label>
-                    <input type="text" id="recipientName" value="Татьяна Николаевна С.">
+                    <input type="text" id="recipientName" value="Бадырхан Арсенович А.">
                 </div>
                 
                 <div class="form-group">
                     <label for="recipientPhone">Телефон получателя</label>
-                    <input type="text" id="recipientPhone" value="+7 912 123-45-67">
+                    <input type="text" id="recipientPhone" value="+7(905) 493-79-77">
                 </div>
                 
                 <div class="form-group">
-                    <label for="recipientBank">Банк получателя</label>
-                    <input type="text" id="recipientBank" value="Тинькофф банк">
+                    <label for="recipientCard">Номер карты получателя</label>
+                    <input type="text" id="recipientCard" value="4340">
                 </div>
             </div>
             
             <div>
                 <div class="form-group">
                     <label for="senderName">ФИО отправителя</label>
-                    <input type="text" id="senderName" value="Иван Иванович И.">
+                    <input type="text" id="senderName" value="Артём Сергеевич С.">
                 </div>
                 
                 <div class="form-group">
-                    <label for="cardNumber">Номер карты отправителя</label>
-                    <input type="text" id="cardNumber" value="1234">
+                    <label for="senderAccount">Счёт отправителя</label>
+                    <input type="text" id="senderAccount" value="4517">
                 </div>
                 
                 <div class="form-group">
                     <label for="amount">Сумма перевода (руб)</label>
-                    <input type="number" id="amount" value="100000">
+                    <input type="number" id="amount" value="2762" step="0.01">
                 </div>
                 
                 <div class="form-group">
-                    <label for="operationId">Номер операции в СБП</label>
-                    <input type="text" id="operationId" value="A3296940128626870000090011100901">
+                    <label for="docNumber">Номер документа</label>
+                    <input type="text" id="docNumber" value="1000000000754650368">
+                </div>
+                
+                <div class="form-group">
+                    <label for="authCode">Код авторизации</label>
+                    <input type="text" id="authCode" value="387203">
                 </div>
             </div>
         </div>
@@ -186,55 +197,57 @@
         
         <div id="receipt" class="receipt">
             <div class="receipt-header">
-                <h2>СБЕР БАНК</h2>
                 <div>Чек по операции</div>
-                <div id="previewDate">15 февраля 2023 18:42:29 (МСК)</div>
+                <div id="previewDate">1 марта 2025 17:15:04 (МСК)</div>
             </div>
             
-            <div class="divider"></div>
+            <hr class="divider">
             
             <div class="receipt-details">
-                <div><strong>Операция</strong></div>
-                <div><strong>Перевод по СБП</strong></div>
+                <div>Операция</div>
+                <div><strong id="previewOperationType">Перевод клиенту СберБанка</strong></div>
                 
-                <div class="divider"></div>
+                <div>ФИО получателя</div>
+                <div><strong id="previewRecipientName">Бадырхан Арсенович А.</strong></div>
                 
-                <div>ФИО получателя перевода</div>
-                <div><strong id="previewRecipientName">Татьяна Николаевна С.</strong></div>
+                <div>Телефон получателя</div>
+                <div><strong id="previewRecipientPhone">+7(905) 493-79-77</strong></div>
                 
-                <div>Номер телефона получателя</div>
-                <div><strong id="previewRecipientPhone">+7 912 123-45-67</strong></div>
-                
-                <div>Банк получателя</div>
-                <div><strong id="previewRecipientBank">Тинькофф банк</strong></div>
-                
-                <div class="divider"></div>
+                <div>Номер карты получателя</div>
+                <div><strong id="previewRecipientCard">***** 4340</strong></div>
                 
                 <div>ФИО отправителя</div>
-                <div><strong id="previewSenderName">Иван Иванович И.</strong></div>
+                <div><strong id="previewSenderName">Артём Сергеевич С.</strong></div>
                 
-                <div>Карта отправителя</div>
-                <div><strong id="previewCardNumber">******* 1234</strong></div>
-                
-                <div class="divider"></div>
+                <div>Счёт отправителя</div>
+                <div><strong id="previewSenderAccount">***** 4517</strong></div>
                 
                 <div>Сумма перевода</div>
-                <div class="amount" id="previewAmount">100 000.00 ₽</div>
+                <div><strong id="previewAmount" class="amount">2 762,00 ₽</strong></div>
                 
                 <div>Комиссия</div>
-                <div><strong>0.00 ₽</strong></div>
+                <div><strong>0,00 ₽</strong></div>
                 
-                <div class="divider"></div>
+                <div>Номер документа</div>
+                <div><strong id="previewDocNumber">1000000000754650368</strong></div>
                 
-                <div>Номер операции в СБП</div>
-                <div><strong id="previewOperationId">A3296940128626870000090011100901</strong></div>
+                <div>Код авторизации</div>
+                <div><strong id="previewAuthCode">387203</strong></div>
             </div>
             
-            <div class="divider"></div>
+            <hr class="divider">
+            
+            <div class="footer">
+                <div><strong>Дополнительная информация</strong></div>
+                <div>Если вы отправили деньги не тому человеку, обратитесь к получателю перевода.</div>
+                <div>Деньги может вернуть только получатель</div>
+            </div>
+            
+            <hr class="divider">
             
             <div>
                 <div><strong>ПАО Сбербанк</strong></div>
-                <div><strong>Перевод отправлен</strong></div>
+                <div><strong>Операция выполнена</strong></div>
             </div>
         </div>
     </div>
@@ -242,27 +255,35 @@
     <script>
         const { jsPDF } = window.jspdf;
         
+        // Элементы формы
         const dateInput = document.getElementById('date');
+        const operationTypeInput = document.getElementById('operationType');
         const recipientNameInput = document.getElementById('recipientName');
         const recipientPhoneInput = document.getElementById('recipientPhone');
-        const recipientBankInput = document.getElementById('recipientBank');
+        const recipientCardInput = document.getElementById('recipientCard');
         const senderNameInput = document.getElementById('senderName');
-        const cardNumberInput = document.getElementById('cardNumber');
+        const senderAccountInput = document.getElementById('senderAccount');
         const amountInput = document.getElementById('amount');
-        const operationIdInput = document.getElementById('operationId');
+        const docNumberInput = document.getElementById('docNumber');
+        const authCodeInput = document.getElementById('authCode');
         
+        // Кнопки
         const updateBtn = document.getElementById('updateBtn');
         const downloadBtn = document.getElementById('downloadBtn');
         
+        // Элементы предпросмотра
         const previewDate = document.getElementById('previewDate');
+        const previewOperationType = document.getElementById('previewOperationType');
         const previewRecipientName = document.getElementById('previewRecipientName');
         const previewRecipientPhone = document.getElementById('previewRecipientPhone');
-        const previewRecipientBank = document.getElementById('previewRecipientBank');
+        const previewRecipientCard = document.getElementById('previewRecipientCard');
         const previewSenderName = document.getElementById('previewSenderName');
-        const previewCardNumber = document.getElementById('previewCardNumber');
+        const previewSenderAccount = document.getElementById('previewSenderAccount');
         const previewAmount = document.getElementById('previewAmount');
-        const previewOperationId = document.getElementById('previewOperationId');
+        const previewDocNumber = document.getElementById('previewDocNumber');
+        const previewAuthCode = document.getElementById('previewAuthCode');
         
+        // Функция форматирования даты
         function formatDate(dateString) {
             const date = new Date(dateString);
             const options = { 
@@ -276,6 +297,7 @@
             return date.toLocaleDateString('ru-RU', options) + ' (МСК)';
         }
         
+        // Функция форматирования суммы
         function formatAmount(amount) {
             return new Intl.NumberFormat('ru-RU', { 
                 minimumFractionDigits: 2,
@@ -283,17 +305,21 @@
             }).format(amount) + ' ₽';
         }
         
+        // Функция обновления предпросмотра
         function updatePreview() {
             previewDate.textContent = formatDate(dateInput.value);
+            previewOperationType.textContent = operationTypeInput.value;
             previewRecipientName.textContent = recipientNameInput.value;
             previewRecipientPhone.textContent = recipientPhoneInput.value;
-            previewRecipientBank.textContent = recipientBankInput.value;
+            previewRecipientCard.textContent = '***** ' + recipientCardInput.value;
             previewSenderName.textContent = senderNameInput.value;
-            previewCardNumber.textContent = '******* ' + cardNumberInput.value;
+            previewSenderAccount.textContent = '***** ' + senderAccountInput.value;
             previewAmount.textContent = formatAmount(amountInput.value);
-            previewOperationId.textContent = operationIdInput.value;
+            previewDocNumber.textContent = docNumberInput.value;
+            previewAuthCode.textContent = authCodeInput.value;
         }
         
+        // Функция скачивания PDF
         function downloadPDF() {
             const receiptElement = document.getElementById('receipt');
             
@@ -312,9 +338,11 @@
             });
         }
         
+        // Обработчики событий
         updateBtn.addEventListener('click', updatePreview);
         downloadBtn.addEventListener('click', downloadPDF);
         
+        // Инициализация при загрузке
         window.addEventListener('load', updatePreview);
     </script>
 </body>
