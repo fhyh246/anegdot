@@ -1,28 +1,256 @@
-<!DOCTYPE htm><html lang="en-US"><head><title>Just a moment... ‹/title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="|E=Edge"><meta name="robots" content="noindex.nofollow"><meta name="viewport" content="width=device-width.initial-scale=1"><style>*(box-sizing:border-box;margin:0;padding:0}htm|{line-height: 1.15;-webkit-text-size-adjust: 100%; color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe
-Ul, Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe Ul Emoji, Segoe Ul Symbol,Noto color cmo tooay<alsclay.nex,nlex-alrection.column,neignt.loovnymin-neignt.loovng.maln-
-content{margin:8rem auto;max-width:60rem; padding-left: 1.5rem}@media (width <= 720px){.main-content{margin-top:4rem}}.h2(font-size:1.5rem;font-weight:500;line-height:2.25rem}@media (width <= 720px)
-{.h2{font-size:1.25rem;line-height: 1.5rem}}#challenge-error-text{background-
-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcilHdpZHRoPSIzMilgaGV
-repeat:no-repeat;background-size:contain;padding-left:34px)@media (prefers-color-scheme:dark)
-{body{background-color:#222;color:#d9d9d9}}><meta http-equiv="refresh" content="360"></head><body> <div class="main-wrapper" role="main"><div class="main-content"> <noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div> <script>(function()(window._cf_chl_opt={cvld: '3',cZone: "kra32.at",cType: 'non-interactive',cRay:
-'946c776fe83570c3',cH: '7rl9NK.ph6LEwrL8YfJ2fbSc7Zb4BlqFFCbh3WevmM-1748421829-1.2.1.1-
-I8EP3GD.KQheeLVcYpJGWiu1yfyjmCSt5k_ZAUoa06i9ZscNeao218mkhYI51K_g',cUPMDTk: "VentryVlogin?
-_cf_chl_tk=i7xU0VC25ZubHhxSA6XvUM_mOpJ0wmaFbPlOnPezrAo-1748421829-1.0.1.1-
-s_Q3zIUGDA4wYbfXI1I5QbxT4ZdWs0HyoROiL.TAx1U",cFPWv:'g',clTimeS: '1748421829',cTpIC: 0,cTpIV:
-5,cTpIB: 'cf,fa: "VentryVlogin?_cf_chI_f_tk=i7xU0VC25ZubHhxSA6XvUM_mOpJ0wmaFbPlOnPezrAo-
-1748421829-1.0.1.1-s_Q3zlUGDA4wYbfX|1|5QbxT4ZdWs0HyoROiL.TAx1U",md:
-"Mh9iPWK1Nq_SJjtx4W7hseCBOdcDAJjtiAyG3on7E5c-1748421829-1.2.1.1-
-zFz3G24BPdKLgKhzV1Z8WOArstFD8Jtz9RV5HMGay8U7nJqHSyTcTkVsKPaTVacevc97I01KdDjP7.9GxMAcG3G46TooSbvbiw.cMH
-"ux8nU1GkRibtfDn4Q.iwMuHrz7KkawJ_KL4I1.UWTbl-1748421829-1.2.1.1-
-XKXrWbwEQ2aGxAX7yipDLSwSrnJsw|wS0iQpiuf1yYWyuLrWiY5TWU3JQ0_QNVA2Y1PfEhXgmCNV4jS4zP2gLJpTt4DqwOoVO2R
-cpo = document.createElement('script*);cpo.src = cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?
-ray=946c776fe83570c3';window._cf_chl_opt.cOgUHash = location.hash === " && location.href.indexOf(#*) !==
--1 ? '#': location.hash;window._cf_chl_opt.cOgUQuery = location.search ===" && location.href.slice(0,
-location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?')!==-1?'?': location.search;if
-(window.history && window.history.replaceState) {var ogU = location.pathname +
-window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,
-"VentryVlogin?
-_cf_chI_rt_tk=i7×U0VC25ZubHhxSA6XvUM_mOpJ0wmaFbPIOnPezrAo-1748421829-1.0.1.1-
-s_Q3zlUGDA4wYbfXI1|5QbxT4ZdWs0HyoROiL.TAx1U" + window._cf_chl_opt.cOgUHash);cpo.onload =
-function) {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head")
-[O].appendChild(cpo);}));</script></body></html>
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор чеков для исследования мошенничества</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .input-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin: 10px;
+        }
+        
+        .preview-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            margin: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2a5298;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #2a5298;
+            outline: none;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin: 5px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .check {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .check-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #e0e0e0;
+        }
+        
+        .check-header h2 {
+            color: #1e3c72;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .check-details {
+            margin-bottom: 25px;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dotted #eee;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .check-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px dashed #e0e0e0;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        .watermark {
+            position: absolute;
+            opacity: 0.1;
+            font-size: 5em;
+            transform: rotate(-45deg);
+            top: 40%;
+            left: 10%;
+            pointer-events: none;
+            color: #ff0000;
+            font-weight: bold;
+        }
+        
+        .warning {
+            background: #fff4e6;
+            border-left: 4px solid #ff9900;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .input-section, .preview-section {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Генератор чеков для исследования мошенничества</h1>
+            <p class="subtitle">Образовательный инструмент для изучения методов подделки платежных документов в академических целях</p>
+        </header>
+        
+        <div class="content">
+            <div class="input-section">
+                <h2>Введите данные для чека</h2>
+                <div class="warning">
+                    <strong>Внимание:</strong> Этот инструмент создан исключительно в образовательных целях для академических исследований. Использование поддельных чеков в мошеннических целях является преступлением.
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Дата (ДД.ММ.ГГГГ)</label>
+                    <input type="text" id="date" placeholder="15.02.2023" value="15.02.2023">
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">Время (ЧЧ:ММ)</label>
+                    <input type="text" id="time" placeholder="18:42" value="18:42">
+                </div>
+                
+                <div class="form-group">
+                    <label for="receiverName">ФИО получателя</label>
+                    <input type="text" id="receiverName" placeholder="Татьяна Николаевна С." value="Татьяна Николаевна С.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="receiverPhone">Телефон получателя</label>
+                    <input type="text" id="receiverPhone" placeholder="+79121234567" value="+79121234567">
+                </div>
+                
+                <div class="form-group">
+                    <label for="receiverBank">Банк получателя</label>
+                    <input type="text" id="receiverBank" placeholder="Тинькофф банк" value="Тинькофф банк">
+                </div>
+                
+                <div class="form-group">
+                    <label for="senderName">ФИО отправителя</label>
+                    <input type="text" id="senderName" placeholder="Иван Иванович И." value="Иван Иванович И.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="senderCard">Карта отправителя</label>
+                    <input type="text" id="senderCard" placeholder="1234" value="1234">
+                </div>
+                
+                <div class="form-group">
+                    <label for="amount">Сумма перевода
