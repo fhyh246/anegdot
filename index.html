@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Образовательный генератор чеков Сбербанка</title>
+    <title>Генератор чеков Сбербанка</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -15,79 +15,67 @@
         }
         
         body {
-            background-color: #f5f5f5;
+            background-color: #f0f2f5;
             padding: 20px;
             color: #333;
         }
         
         .container {
-            max-width: 1000px;
+            max-width: 800px;
             margin: 0 auto;
             background: white;
             padding: 20px;
             border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #eee;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
         }
         
         h1 {
             color: #169e3b;
-            margin-bottom: 10px;
-        }
-        
-        .warning {
-            background-color: #fff3cd;
-            border: 1px solid #ffeaa7;
-            padding: 15px;
-            border-radius: 5px;
+            text-align: center;
             margin-bottom: 20px;
-            color: #856404;
+            font-size: 24px;
         }
         
         .form-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 30px;
+            gap: 15px;
+            margin-bottom: 20px;
         }
         
-        @media (max-width: 768px) {
+        @media (max-width: 600px) {
             .form-container {
                 grid-template-columns: 1fr;
             }
         }
         
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
         
         label {
             display: block;
             margin-bottom: 5px;
+            font-size: 14px;
             font-weight: bold;
         }
         
-        input, select {
+        input {
             width: 100%;
-            padding: 10px;
+            padding: 8px;
             border: 1px solid #ddd;
             border-radius: 4px;
+            font-size: 14px;
         }
         
         button {
             background-color: #169e3b;
             color: white;
             border: none;
-            padding: 12px 20px;
+            padding: 10px 15px;
             border-radius: 4px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 14px;
             margin-right: 10px;
             transition: background-color 0.3s;
         }
@@ -96,20 +84,11 @@
             background-color: #128732;
         }
         
-        .btn-secondary {
-            background-color: #6c757d;
-        }
-        
-        .btn-secondary:hover {
-            background-color: #5a6268;
-        }
-        
-        .receipt-preview {
-            margin-top: 30px;
-            padding: 20px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            background: white;
+        .buttons {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            gap: 10px;
         }
         
         .receipt {
@@ -119,66 +98,43 @@
             border: 1px solid #ccc;
             font-family: 'Arial', sans-serif;
             background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
         }
         
         .receipt-header {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         
         .receipt-header h2 {
             color: #169e3b;
             margin-bottom: 5px;
-        }
-        
-        .receipt-details {
-            margin-bottom: 20px;
+            font-size: 18px;
         }
         
         .receipt-details div {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+            font-size: 14px;
         }
         
         .divider {
             height: 1px;
             background-color: #ddd;
-            margin: 15px 0;
+            margin: 12px 0;
         }
         
         .amount {
             font-weight: bold;
-            font-size: 18px;
-        }
-        
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            font-size: 14px;
-            color: #666;
-        }
-        
-        .buttons-container {
-            margin-top: 20px;
-            text-align: center;
+            font-size: 16px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>Образовательный генератор чеков Сбербанка</h1>
-            <p>Демонстрационный инструмент для повышения осведомленности о мошенничестве</p>
-        </header>
-        
-        <div class="warning">
-            <strong>Внимание!</strong> Этот сайт создан исключительно в образовательных целях для демонстрации того, 
-            как легко можно подделать банковские документы. Не используйте эту страницу для мошеннических действий.
-        </div>
+        <h1>Генератор чеков Сбербанка</h1>
         
         <div class="form-container">
             <div>
-                <h2>Заполните данные чека</h2>
-                
                 <div class="form-group">
                     <label for="date">Дата операции</label>
                     <input type="datetime-local" id="date" value="2023-02-15T18:42">
@@ -190,7 +146,7 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="recipientPhone">Номер телефона получателя</label>
+                    <label for="recipientPhone">Телефон получателя</label>
                     <input type="text" id="recipientPhone" value="+7 912 123-45-67">
                 </div>
                 
@@ -201,8 +157,6 @@
             </div>
             
             <div>
-                <h2>&nbsp;</h2>
-                
                 <div class="form-group">
                     <label for="senderName">ФИО отправителя</label>
                     <input type="text" id="senderName" value="Иван Иванович И.">
@@ -225,79 +179,69 @@
             </div>
         </div>
         
-        <div class="buttons-container">
-            <button id="updateBtn">Обновить preview</button>
-            <button id="downloadBtn">Скачать как PDF</button>
-            <button id="resetBtn" class="btn-secondary">Сбросить форму</button>
+        <div class="buttons">
+            <button id="updateBtn">Обновить</button>
+            <button id="downloadBtn">Скачать PDF</button>
         </div>
         
-        <div class="receipt-preview">
-            <h2>Предпросмотр чека</h2>
-            <div id="receipt" class="receipt">
-                <div class="receipt-header">
-                    <h2>СБЕР БАНК</h2>
-                    <p>Чек по операции</p>
-                    <p id="previewDate">15 февраля 2023 18:42:29 (МСК)</p>
-                </div>
-                
-                <div class="divider"></div>
-                
-                <div class="receipt-details">
-                    <div><strong>Операция</strong></div>
-                    <div><strong>Перевод по СБП</strong></div>
-                    
-                    <div class="divider"></div>
-                    
-                    <div>ФИО получателя перевода</div>
-                    <div><strong id="previewRecipientName">Татьяна Николаевна С.</strong></div>
-                    
-                    <div>Номер телефона получателя</div>
-                    <div><strong id="previewRecipientPhone">+7 912 123-45-67</strong></div>
-                    
-                    <div>Банк получателя</div>
-                    <div><strong id="previewRecipientBank">Тинькофф банк</strong></div>
-                    
-                    <div class="divider"></div>
-                    
-                    <div>ФИО отправителя</div>
-                    <div><strong id="previewSenderName">Иван Иванович И.</strong></div>
-                    
-                    <div>Карта отправителя</div>
-                    <div><strong id="previewCardNumber">******* 1234</strong></div>
-                    
-                    <div class="divider"></div>
-                    
-                    <div>Сумма перевода</div>
-                    <div class="amount" id="previewAmount">100 000.00 ₽</div>
-                    
-                    <div>Комиссия</div>
-                    <div><strong>0.00 ₽</strong></div>
-                    
-                    <div class="divider"></div>
-                    
-                    <div>Номер операции в СБП</div>
-                    <div><strong id="previewOperationId">A3296940128626870000090011100901</strong></div>
-                </div>
-                
-                <div class="divider"></div>
-                
-                <div>
-                    <p><strong>ПАО Сбербанк</strong></p>
-                    <p><strong>Перевод отправлен</strong></p>
-                </div>
+        <div id="receipt" class="receipt">
+            <div class="receipt-header">
+                <h2>СБЕР БАНК</h2>
+                <div>Чек по операции</div>
+                <div id="previewDate">15 февраля 2023 18:42:29 (МСК)</div>
             </div>
-        </div>
-        
-        <div class="footer">
-            <p>Этот сайт создан для образовательных целей. Всегда проверяйте подлинность банковских документов через официальные приложения и сервисы банков.</p>
+            
+            <div class="divider"></div>
+            
+            <div class="receipt-details">
+                <div><strong>Операция</strong></div>
+                <div><strong>Перевод по СБП</strong></div>
+                
+                <div class="divider"></div>
+                
+                <div>ФИО получателя перевода</div>
+                <div><strong id="previewRecipientName">Татьяна Николаевна С.</strong></div>
+                
+                <div>Номер телефона получателя</div>
+                <div><strong id="previewRecipientPhone">+7 912 123-45-67</strong></div>
+                
+                <div>Банк получателя</div>
+                <div><strong id="previewRecipientBank">Тинькофф банк</strong></div>
+                
+                <div class="divider"></div>
+                
+                <div>ФИО отправителя</div>
+                <div><strong id="previewSenderName">Иван Иванович И.</strong></div>
+                
+                <div>Карта отправителя</div>
+                <div><strong id="previewCardNumber">******* 1234</strong></div>
+                
+                <div class="divider"></div>
+                
+                <div>Сумма перевода</div>
+                <div class="amount" id="previewAmount">100 000.00 ₽</div>
+                
+                <div>Комиссия</div>
+                <div><strong>0.00 ₽</strong></div>
+                
+                <div class="divider"></div>
+                
+                <div>Номер операции в СБП</div>
+                <div><strong id="previewOperationId">A3296940128626870000090011100901</strong></div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div>
+                <div><strong>ПАО Сбербанк</strong></div>
+                <div><strong>Перевод отправлен</strong></div>
+            </div>
         </div>
     </div>
 
     <script>
-        // Инициализация библиотек
         const { jsPDF } = window.jspdf;
         
-        // Элементы формы
         const dateInput = document.getElementById('date');
         const recipientNameInput = document.getElementById('recipientName');
         const recipientPhoneInput = document.getElementById('recipientPhone');
@@ -307,12 +251,9 @@
         const amountInput = document.getElementById('amount');
         const operationIdInput = document.getElementById('operationId');
         
-        // Кнопки
         const updateBtn = document.getElementById('updateBtn');
         const downloadBtn = document.getElementById('downloadBtn');
-        const resetBtn = document.getElementById('resetBtn');
         
-        // Элементы предпросмотра
         const previewDate = document.getElementById('previewDate');
         const previewRecipientName = document.getElementById('previewRecipientName');
         const previewRecipientPhone = document.getElementById('previewRecipientPhone');
@@ -322,7 +263,6 @@
         const previewAmount = document.getElementById('previewAmount');
         const previewOperationId = document.getElementById('previewOperationId');
         
-        // Функция форматирования даты
         function formatDate(dateString) {
             const date = new Date(dateString);
             const options = { 
@@ -336,7 +276,6 @@
             return date.toLocaleDateString('ru-RU', options) + ' (МСК)';
         }
         
-        // Функция форматирования суммы
         function formatAmount(amount) {
             return new Intl.NumberFormat('ru-RU', { 
                 minimumFractionDigits: 2,
@@ -344,7 +283,6 @@
             }).format(amount) + ' ₽';
         }
         
-        // Функция обновления предпросмотра
         function updatePreview() {
             previewDate.textContent = formatDate(dateInput.value);
             previewRecipientName.textContent = recipientNameInput.value;
@@ -356,7 +294,6 @@
             previewOperationId.textContent = operationIdInput.value;
         }
         
-        // Функция скачивания PDF
         function downloadPDF() {
             const receiptElement = document.getElementById('receipt');
             
@@ -367,8 +304,7 @@
             }).then(canvas => {
                 const imgData = canvas.toDataURL('image/png');
                 const pdf = new jsPDF('p', 'mm', 'a4');
-                const imgWidth = 210; // A4 width in mm
-                const pageHeight = 297; // A4 height in mm
+                const imgWidth = 210;
                 const imgHeight = canvas.height * imgWidth / canvas.width;
                 
                 pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
@@ -376,26 +312,9 @@
             });
         }
         
-        // Функция сброса формы
-        function resetForm() {
-            dateInput.value = "2023-02-15T18:42";
-            recipientNameInput.value = "Татьяна Николаевна С.";
-            recipientPhoneInput.value = "+7 912 123-45-67";
-            recipientBankInput.value = "Тинькофф банк";
-            senderNameInput.value = "Иван Иванович И.";
-            cardNumberInput.value = "1234";
-            amountInput.value = "100000";
-            operationIdInput.value = "A3296940128626870000090011100901";
-            
-            updatePreview();
-        }
-        
-        // Обработчики событий
         updateBtn.addEventListener('click', updatePreview);
         downloadBtn.addEventListener('click', downloadPDF);
-        resetBtn.addEventListener('click', resetForm);
         
-        // Инициализация при загрузке
         window.addEventListener('load', updatePreview);
     </script>
 </body>
