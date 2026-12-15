@@ -1,349 +1,446 @@
+
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Генератор чеков Сбербанка</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
-        
-        body {
-            background-color: #f0f2f5;
-            padding: 20px;
-            color: #333;
-            line-height: 1.4;
-        }
-        
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        
-        h1 {
-            color: #169e3b;
-            text-align: center;
-            margin-bottom: 20px;
-            font-size: 22px;
-        }
-        
-        .form-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-        
-        @media (max-width: 600px) {
-            .form-container {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .form-group {
-            margin-bottom: 12px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        
-        input, select {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px;
-        }
-        
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 15px 0;
-        }
-        
-        button {
-            background-color: #169e3b;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background-color 0.3s;
-        }
-        
-        button:hover {
-            background-color: #128732;
-        }
-        
-        .receipt {
-            max-width: 400px;
-            margin: 0 auto;
-            padding: 20px;
-            font-family: Arial, sans-serif;
-            background: white;
-            line-height: 1.5;
-            font-size: 14px;
-        }
-        
-        .receipt-header {
-            text-align: center;
-            margin-bottom: 15px;
-        }
-        
-        .divider {
-            height: 1px;
-            background-color: #ddd;
-            margin: 15px 0;
-            border: none;
-        }
-        
-        .receipt-details div {
-            margin-bottom: 8px;
-        }
-        
-        .amount {
-            font-weight: bold;
-        }
-        
-        .footer {
-            margin-top: 15px;
-            font-size: 13px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Генератор чеков Сбербанка</h1>
-        
-        <div class="form-container">
-            <div>
-                <div class="form-group">
-                    <label for="date">Дата операции</label>
-                    <input type="datetime-local" id="date" value="2025-03-01T17:15">
-                </div>
-                
-                <div class="form-group">
-                    <label for="operationType">Тип операции</label>
-                    <select id="operationType">
-                        <option value="Перевод клиенту СберБанка">Перевод клиенту СберБанка</option>
-                        <option value="Перевод по СБП">Перевод по СБП</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="recipientName">ФИО получателя</label>
-                    <input type="text" id="recipientName" value="Бадырхан Арсенович А.">
-                </div>
-                
-                <div class="form-group">
-                    <label for="recipientPhone">Телефон получателя</label>
-                    <input type="text" id="recipientPhone" value="+7(905) 493-79-77">
-                </div>
-                
-                <div class="form-group">
-                    <label for="recipientCard">Номер карты получателя</label>
-                    <input type="text" id="recipientCard" value="4340">
-                </div>
-            </div>
-            
-            <div>
-                <div class="form-group">
-                    <label for="senderName">ФИО отправителя</label>
-                    <input type="text" id="senderName" value="Артём Сергеевич С.">
-                </div>
-                
-                <div class="form-group">
-                    <label for="senderAccount">Счёт отправителя</label>
-                    <input type="text" id="senderAccount" value="4517">
-                </div>
-                
-                <div class="form-group">
-                    <label for="amount">Сумма перевода (руб)</label>
-                    <input type="number" id="amount" value="2762" step="0.01">
-                </div>
-                
-                <div class="form-group">
-                    <label for="docNumber">Номер документа</label>
-                    <input type="text" id="docNumber" value="1000000000754650368">
-                </div>
-                
-                <div class="form-group">
-                    <label for="authCode">Код авторизации</label>
-                    <input type="text" id="authCode" value="387203">
-                </div>
-            </div>
-        </div>
-        
-        <div class="buttons">
-            <button id="updateBtn">Обновить</button>
-            <button id="downloadBtn">Скачать PDF</button>
-        </div>
-        
-        <div id="receipt" class="receipt">
-            <div class="receipt-header">
-                <div>Чек по операции</div>
-                <div id="previewDate">1 марта 2025 17:15:04 (МСК)</div>
-            </div>
-            
-            <hr class="divider">
-            
-            <div class="receipt-details">
-                <div>Операция</div>
-                <div><strong id="previewOperationType">Перевод клиенту СберБанка</strong></div>
-                
-                <div>ФИО получателя</div>
-                <div><strong id="previewRecipientName">Бадырхан Арсенович А.</strong></div>
-                
-                <div>Телефон получателя</div>
-                <div><strong id="previewRecipientPhone">+7(905) 493-79-77</strong></div>
-                
-                <div>Номер карты получателя</div>
-                <div><strong id="previewRecipientCard">***** 4340</strong></div>
-                
-                <div>ФИО отправителя</div>
-                <div><strong id="previewSenderName">Артём Сергеевич С.</strong></div>
-                
-                <div>Счёт отправителя</div>
-                <div><strong id="previewSenderAccount">***** 4517</strong></div>
-                
-                <div>Сумма перевода</div>
-                <div><strong id="previewAmount" class="amount">2 762,00 ₽</strong></div>
-                
-                <div>Комиссия</div>
-                <div><strong>0,00 ₽</strong></div>
-                
-                <div>Номер документа</div>
-                <div><strong id="previewDocNumber">1000000000754650368</strong></div>
-                
-                <div>Код авторизации</div>
-                <div><strong id="previewAuthCode">387203</strong></div>
-            </div>
-            
-            <hr class="divider">
-            
-            <div class="footer">
-                <div><strong>Дополнительная информация</strong></div>
-                <div>Если вы отправили деньги не тому человеку, обратитесь к получателю перевода.</div>
-                <div>Деньги может вернуть только получатель</div>
-            </div>
-            
-            <hr class="divider">
-            
-            <div>
-                <div><strong>ПАО Сбербанк</strong></div>
-                <div><strong>Операция выполнена</strong></div>
-            </div>
-        </div>
-    </div>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#100d1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DAYFLOW">
+<title>DAYFLOW</title>
 
-    <script>
-        const { jsPDF } = window.jspdf;
-        
-        // Элементы формы
-        const dateInput = document.getElementById('date');
-        const operationTypeInput = document.getElementById('operationType');
-        const recipientNameInput = document.getElementById('recipientName');
-        const recipientPhoneInput = document.getElementById('recipientPhone');
-        const recipientCardInput = document.getElementById('recipientCard');
-        const senderNameInput = document.getElementById('senderName');
-        const senderAccountInput = document.getElementById('senderAccount');
-        const amountInput = document.getElementById('amount');
-        const docNumberInput = document.getElementById('docNumber');
-        const authCodeInput = document.getElementById('authCode');
-        
-        // Кнопки
-        const updateBtn = document.getElementById('updateBtn');
-        const downloadBtn = document.getElementById('downloadBtn');
-        
-        // Элементы предпросмотра
-        const previewDate = document.getElementById('previewDate');
-        const previewOperationType = document.getElementById('previewOperationType');
-        const previewRecipientName = document.getElementById('previewRecipientName');
-        const previewRecipientPhone = document.getElementById('previewRecipientPhone');
-        const previewRecipientCard = document.getElementById('previewRecipientCard');
-        const previewSenderName = document.getElementById('previewSenderName');
-        const previewSenderAccount = document.getElementById('previewSenderAccount');
-        const previewAmount = document.getElementById('previewAmount');
-        const previewDocNumber = document.getElementById('previewDocNumber');
-        const previewAuthCode = document.getElementById('previewAuthCode');
-        
-        // Функция форматирования даты
-        function formatDate(dateString) {
-            const date = new Date(dateString);
-            const options = { 
-                day: 'numeric', 
-                month: 'long', 
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
-            };
-            return date.toLocaleDateString('ru-RU', options) + ' (МСК)';
-        }
-        
-        // Функция форматирования суммы
-        function formatAmount(amount) {
-            return new Intl.NumberFormat('ru-RU', { 
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2 
-            }).format(amount) + ' ₽';
-        }
-        
-        // Функция обновления предпросмотра
-        function updatePreview() {
-            previewDate.textContent = formatDate(dateInput.value);
-            previewOperationType.textContent = operationTypeInput.value;
-            previewRecipientName.textContent = recipientNameInput.value;
-            previewRecipientPhone.textContent = recipientPhoneInput.value;
-            previewRecipientCard.textContent = '***** ' + recipientCardInput.value;
-            previewSenderName.textContent = senderNameInput.value;
-            previewSenderAccount.textContent = '***** ' + senderAccountInput.value;
-            previewAmount.textContent = formatAmount(amountInput.value);
-            previewDocNumber.textContent = docNumberInput.value;
-            previewAuthCode.textContent = authCodeInput.value;
-        }
-        
-        // Функция скачивания PDF
-        function downloadPDF() {
-            const receiptElement = document.getElementById('receipt');
-            
-            html2canvas(receiptElement, {
-                scale: 2,
-                useCORS: true,
-                logging: false
-            }).then(canvas => {
-                const imgData = canvas.toDataURL('image/png');
-                const pdf = new jsPDF('p', 'mm', 'a4');
-                const imgWidth = 210;
-                const imgHeight = canvas.height * imgWidth / canvas.width;
-                
-                pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
-                pdf.save('sber_receipt.pdf');
-            });
-        }
-        
-        // Обработчики событий
-        updateBtn.addEventListener('click', updatePreview);
-        downloadBtn.addEventListener('click', downloadPDF);
-        
-        // Инициализация при загрузке
-        window.addEventListener('load', updatePreview);
-    </script>
+<style>
+:root {
+  --bg:#100d1c;
+  --panel:#1b1729;
+  --panel2:#241e35;
+  --purple:#a58aff;
+  --purple2:#7656d9;
+  --text:#f5f1ff;
+  --muted:#9991ad;
+  --border:#ffffff12;
+  --green:#77d6a5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
+  padding-bottom:100px;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:650px;margin:auto;padding:22px 18px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--purple)}
+.date{font-size:12px;color:var(--muted);margin-top:5px}
+.avatar{
+  width:43px;height:43px;border-radius:15px;
+  background:linear-gradient(145deg,#a58aff,#573b9d);
+  display:grid;place-items:center;font-size:20px;
+}
+h1{font-size:29px;margin:12px 0 6px}
+.subtitle{color:var(--muted);font-size:14px}
+.hero{
+  background:linear-gradient(135deg,#32254f,#1d1930 75%);
+  border:1px solid #ffffff12;
+  border-radius:25px;padding:22px;margin:22px 0;
+  position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;width:170px;height:170px;
+  border-radius:50%;background:#a58aff18;right:-65px;top:-75px;
+}
+.hero-label{font-size:12px;color:#c5b7ed}
+.hero-number{font-size:42px;font-weight:800;margin:8px 0}
+.progress{height:7px;background:#ffffff20;border-radius:10px;overflow:hidden}
+.progress div{height:100%;width:0;background:var(--purple);border-radius:10px;transition:.3s}
+.hero-bottom{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:#c5b7ed}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}
+.section-head h2{font-size:17px;margin:0}
+.small{color:var(--muted);font-size:12px}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:19px;padding:16px;margin-bottom:12px;
+}
+.task{display:flex;align-items:center;gap:12px}
+.check{
+  width:24px;height:24px;border:1.5px solid #655b7c;
+  border-radius:8px;flex-shrink:0;background:transparent;color:#fff;
+}
+.check.done{background:var(--purple2);border-color:var(--purple2)}
+.task-title{flex:1;font-size:14px;overflow-wrap:anywhere}
+.task-title.done{text-decoration:line-through;color:var(--muted)}
+.delete{background:none;border:0;color:#786f8c;font-size:19px;padding:5px}
+.input-row{display:flex;gap:8px;margin-bottom:12px}
+.field{
+  min-width:0;flex:1;background:var(--panel2);border:1px solid var(--border);
+  border-radius:13px;padding:13px;color:var(--text);outline:none;
+}
+.field:focus{border-color:var(--purple)}
+.field::placeholder{color:#827992}
+.primary{
+  border:0;border-radius:13px;padding:0 17px;
+  color:#fff;background:linear-gradient(135deg,#9876f5,#6849c4);
+  font-weight:700;
+}
+.mic{
+  border:1px solid var(--border);border-radius:13px;
+  background:var(--panel2);color:var(--purple);
+  padding:0 13px;font-size:19px;
+}
+.mic:active{background:#45346b}
+.tabs{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#171323f2;backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;
+  padding:11px 5px calc(11px + env(safe-area-inset-bottom));
+  z-index:10;
+}
+.tab{
+  border:0;background:none;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;
+  gap:4px;font-size:10px;min-width:55px;
+}
+.tab .ico{font-size:20px}
+.tab.active{color:var(--purple)}
+.page{display:none}
+.page.active{display:block}
+.habit{display:flex;align-items:center;gap:12px}
+.habit-icon{font-size:23px}
+.habit-info{flex:1}
+.habit-name{font-size:14px}
+.habit-count{font-size:11px;color:var(--muted);margin-top:4px}
+.habit-toggle{
+  border:1px solid var(--border);border-radius:11px;
+  background:var(--panel2);color:var(--muted);padding:9px 13px;
+}
+.habit-toggle.done{background:#254436;color:var(--green)}
+textarea.field{width:100%;resize:vertical;min-height:110px;line-height:1.5}
+.moods{display:flex;justify-content:space-between;gap:7px;margin:14px 0}
+.mood{
+  flex:1;border:1px solid var(--border);border-radius:13px;
+  padding:12px 3px;background:var(--panel2);font-size:22px;
+}
+.mood.selected{border-color:var(--purple);background:#35284e}
+.range-row{margin:18px 0}
+.range-row label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--purple)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:17px}
+.stat strong{font-size:27px;display:block;margin:8px 0}
+.stat span{font-size:12px;color:var(--muted)}
+.note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.note-date{font-size:11px;color:var(--muted);margin-top:10px}
+.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+.hidden{display:none!important}
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  background:#302746;padding:11px 17px;border-radius:12px;
+  font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;
+}
+.toast.show{opacity:1}
+</style>
+</head>
+
+<body>
+<div class="app">
+<header>
+  <div>
+    <div class="logo">DAY<span>FLOW</span></div>
+    <div class="date" id="today"></div>
+  </div>
+  <div class="avatar">✦</div>
+</header>
+
+<main>
+<section class="page active" id="home">
+  <h1>Привет! 👋</h1>
+  <div class="subtitle">Давай сделаем сегодняшний день лучше.</div>
+
+  <div class="hero">
+    <div class="hero-label">ТВОЙ ПРОГРЕСС СЕГОДНЯ</div>
+    <div class="hero-number" id="progressText">0%</div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="hero-bottom">
+      <span id="doneText">0 выполнено</span>
+      <span id="leftText">0 осталось</span>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Задачи на сегодня</h2>
+    <span class="small" id="taskDate"></span>
+  </div>
+  <div class="input-row">
+    <input class="field" id="taskInput" placeholder="Что нужно сделать?">
+    <button class="mic" onclick="dictate('taskInput')" title="Диктовка">🎙</button>
+    <button class="primary" onclick="addTask()">+</button>
+  </div>
+  <div id="taskList"></div>
+
+  <div class="section-head">
+    <h2>Маленькое напоминание</h2>
+  </div>
+  <div class="card">
+    <div style="font-size:14px;line-height:1.6">
+      Не обязательно успеть всё. Главное — постепенно двигаться вперёд. ✨
+    </div>
+  </div>
+</section>
+
+<section class="page" id="habits">
+  <h1>Привычки</h1>
+  <div class="subtitle">Маленькие действия создают большие изменения.</div>
+  <div class="input-row" style="margin-top:22px">
+    <input class="field" id="habitInput" placeholder="Новая привычка">
+    <button class="primary" onclick="addHabit()">+</button>
+  </div>
+  <div id="habitList"></div>
+</section>
+
+<section class="page" id="notes">
+  <h1>Заметки</h1>
+  <div class="subtitle">Записывай мысли, идеи и всё важное.</div>
+  <div class="card" style="margin-top:22px">
+    <input class="field" id="noteTitle" placeholder="Название заметки" style="width:100%;margin-bottom:10px">
+    <textarea class="field" id="noteInput" placeholder="Напиши свою мысль..."></textarea>
+    <div class="input-row" style="margin-top:10px;margin-bottom:0">
+      <button class="mic" onclick="dictate('noteInput')">🎙</button>
+      <button class="primary" style="flex:1;padding:13px" onclick="addNote()">Сохранить заметку</button>
+    </div>
+  </div>
+  <div class="section-head"><h2>Мои записи</h2></div>
+  <div id="noteList"></div>
+</section>
+
+<section class="page" id="mood">
+  <h1>Моё состояние</h1>
+  <div class="subtitle">Небольшая запись о том, как ты себя чувствуешь.</div>
+  <div class="card" style="margin-top:22px">
+    <div style="font-size:14px;font-weight:700">Какое у тебя настроение?</div>
+    <div class="moods" id="moods">
+      <button class="mood" onclick="chooseMood(this,'😞')">😞</button>
+      <button class="mood" onclick="chooseMood(this,'😕')">😕</button>
+      <button class="mood" onclick="chooseMood(this,'😐')">😐</button>
+      <button class="mood" onclick="chooseMood(this,'🙂')">🙂</button>
+      <button class="mood" onclick="chooseMood(this,'😄')">😄</button>
+    </div>
+    <div class="range-row">
+      <label>Тревога <b id="anxietyValue">0/10</b></label>
+      <input type="range" min="0" max="10" value="0" id="anxiety" oninput="anxietyValue.textContent=this.value+'/10'">
+    </div>
+    <div class="range-row">
+      <label>Энергия <b id="energyValue">5/10</b></label>
+      <input type="range" min="0" max="10" value="5" id="energy" oninput="energyValue.textContent=this.value+'/10'">
+    </div>
+    <textarea class="field" id="moodText" placeholder="Что сейчас происходит внутри?"></textarea>
+    <button class="primary" style="width:100%;padding:14px;margin-top:12px" onclick="saveMood()">Сохранить состояние</button>
+  </div>
+  <div class="section-head"><h2>История состояний</h2></div>
+  <div id="moodHistory"></div>
+</section>
+
+<section class="page" id="stats">
+  <h1>Статистика</h1>
+  <div class="subtitle">Посмотри, сколько всего ты уже сделал.</div>
+  <div class="stat-grid" style="margin-top:22px">
+    <div class="stat"><span>Всего задач</span><strong id="statTasks">0</strong></div>
+    <div class="stat"><span>Выполнено</span><strong id="statDone">0</strong></div>
+    <div class="stat"><span>Привычек</span><strong id="statHabits">0</strong></div>
+    <div class="stat"><span>Записей дневника</span><strong id="statMoods">0</strong></div>
+  </div>
+  <div class="card" style="margin-top:15px">
+    <div style="font-weight:700;margin-bottom:8px">Твой путь</div>
+    <div class="small" id="statMessage">Каждый небольшой шаг имеет значение.</div>
+  </div>
+</section>
+</main>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" onclick="showPage('home',this)"><span class="ico">⌂</span>Главная</button>
+  <button class="tab" onclick="showPage('habits',this)"><span class="ico">✦</span>Привычки</button>
+  <button class="tab" onclick="showPage('notes',this)"><span class="ico">▤</span>Заметки</button>
+  <button class="tab" onclick="showPage('mood',this)"><span class="ico">☾</span>Дневник</button>
+  <button class="tab" onclick="showPage('stats',this)"><span class="ico">▥</span>Статистика</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='dayflow_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
+  tasks:[],habits:[],notes:[],moods:[]
+};
+let selectedMood='😐';
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(data));
+  render();
+}
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function todayKey(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function dateText(){
+  return new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+}
+function toast(text){
+  const el=document.getElementById('toast');
+  el.textContent=text;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),1900);
+}
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function addTask(){
+  const input=document.getElementById('taskInput');
+  const value=input.value.trim();
+  if(!value)return;
+  data.tasks.unshift({id:Date.now(),text:value,done:false,date:todayKey()});
+  input.value='';save();toast('Задача добавлена');
+}
+function toggleTask(id){
+  const t=data.tasks.find(x=>x.id===id);
+  if(t)t.done=!t.done;
+  save();
+}
+function deleteTask(id){
+  data.tasks=data.tasks.filter(x=>x.id!==id);save();
+}
+function addHabit(){
+  const input=document.getElementById('habitInput');
+  const value=input.value.trim();if(!value)return;
+  data.habits.push({id:Date.now(),name:value,days:[]});
+  input.value='';save();toast('Привычка добавлена');
+}
+function toggleHabit(id){
+  const h=data.habits.find(x=>x.id===id);if(!h)return;
+  const day=todayKey();
+  h.days=h.days||[];
+  h.days=h.days.includes(day)?h.days.filter(x=>x!==day):[...h.days,day];
+  save();
+}
+function deleteHabit(id){
+  data.habits=data.habits.filter(x=>x.id!==id);save();
+}
+function addNote(){
+  const title=document.getElementById('noteTitle').value.trim();
+  const text=document.getElementById('noteInput').value.trim();
+  if(!text){toast('Сначала напиши заметку');return}
+  data.notes.unshift({id:Date.now(),title:title||'Без названия',text,date:new Date().toLocaleString('ru-RU')});
+  document.getElementById('noteTitle').value='';
+  document.getElementById('noteInput').value='';
+  save();toast('Заметка сохранена');
+}
+function deleteNote(id){
+  data.notes=data.notes.filter(x=>x.id!==id);save();
+}
+function chooseMood(btn,mood){
+  selectedMood=mood;
+  document.querySelectorAll('.mood').forEach(x=>x.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+function saveMood(){
+  data.moods.unshift({
+    id:Date.now(),mood:selectedMood,
+    anxiety:+document.getElementById('anxiety').value,
+    energy:+document.getElementById('energy').value,
+    text:document.getElementById('moodText').value.trim(),
+    date:new Date().toLocaleString('ru-RU')
+  });
+  document.getElementById('moodText').value='';
+  save();toast('Запись сохранена');
+}
+function deleteMood(id){
+  data.moods=data.moods.filter(x=>x.id!==id);save();
+}
+
+// Диктовка: на iPhone откроется клавиатура.
+// Нажми микрофон на самой клавиатуре Apple.
+function dictate(id){
+  const field=document.getElementById(id);
+  field.focus();
+  toast('Нажми 🎙 на клавиатуре iPhone');
+}
+
+function render(){
+  const today=data.tasks.filter(t=>t.date===todayKey());
+  const done=today.filter(t=>t.done).length;
+  const percent=today.length?Math.round(done/today.length*100):0;
+  document.getElementById('progressText').textContent=percent+'%';
+  document.getElementById('progressBar').style.width=percent+'%';
+  document.getElementById('doneText').textContent=done+' выполнено';
+  document.getElementById('leftText').textContent=(today.length-done)+' осталось';
+
+  document.getElementById('taskList').innerHTML=today.length?today.map(t=>`
+    <div class="card task">
+      <button class="check ${t.done?'done':''}" onclick="toggleTask(${t.id})">${t.done?'✓':''}</button>
+      <div class="task-title ${t.done?'done':''}">${escapeHTML(t.text)}</div>
+      <button class="delete" onclick="deleteTask(${t.id})">×</button>
+    </div>`).join(''):'<div class="empty">Пока нет задач. Добавь первую ✨</div>';
+
+  document.getElementById('habitList').innerHTML=data.habits.length?data.habits.map(h=>{
+    const checked=(h.days||[]).includes(todayKey());
+    return `<div class="card habit">
+      <div class="habit-icon">✦</div>
+      <div class="habit-info">
+        <div class="habit-name">${escapeHTML(h.name)}</div>
+        <div class="habit-count">Выполнено дней: ${(h.days||[]).length}</div>
+      </div>
+      <button class="habit-toggle ${checked?'done':''}" onclick="toggleHabit(${h.id})">${checked?'✓ Готово':'Отметить'}</button>
+      <button class="delete" onclick="deleteHabit(${h.id})">×</button>
+    </div>`;
+  }).join(''):'<div class="empty">Добавь привычку, которую хочешь развивать.</div>';
+
+  document.getElementById('noteList').innerHTML=data.notes.length?data.notes.map(n=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <b>${escapeHTML(n.title)}</b>
+        <button class="delete" onclick="deleteNote(${n.id})">×</button>
+      </div>
+      <div class="note" style="margin-top:10px">${escapeHTML(n.text)}</div>
+      <div class="note-date">${escapeHTML(n.date)}</div>
+    </div>`).join(''):'<div class="empty">Здесь будут твои заметки.</div>';
+
+  document.getElementById('moodHistory').innerHTML=data.moods.length?data.moods.map(m=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between">
+        <b>${m.mood} Настроение</b>
+        <button class="delete" onclick="deleteMood(${m.id})">×</button>
+      </div>
+      <div class="small" style="margin-top:8px">Тревога: ${m.anxiety}/10 · Энергия: ${m.energy}/10</div>
+      ${m.text?`<div class="note" style="margin-top:10px">${escapeHTML(m.text)}</div>`:''}
+      <div class="note-date">${escapeHTML(m.date)}</div>
+    </div>`).join(''):'<div class="empty">Пока нет записей.</div>';
+
+  document.getElementById('statTasks').textContent=data.tasks.length;
+  document.getElementById('statDone').textContent=data.tasks.filter(t=>t.done).length;
+  document.getElementById('statHabits').textContent=data.habits.length;
+  document.getElementById('statMoods').textContent=data.moods.length;
+  document.getElementById('statMessage').textContent=
+    `Ты выполнил ${data.tasks.filter(t=>t.done).length} задач и создал ${data.notes.length} заметок. Продолжай в своём темпе.`;
+}
+document.getElementById('today').textContent=dateText();
+document.getElementById('taskDate').textContent=new Date().toLocaleDateString('ru-RU');
+document.getElementById('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+document.getElementById('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter')addHabit()});
+render();
+</script>
 </body>
 </html>
